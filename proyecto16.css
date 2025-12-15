@@ -1,0 +1,148 @@
+/* Variables CSS para colores y consistencia */
+:root {
+    --primary-border-color: #333;
+    --hover-bg-color: #f0f0f0;
+    --selected-bg-color: #e0e0e0;
+    --text-color: #333;
+    --padding-sm: 8px;
+    --padding-md: 12px;
+    --border-radius-md: 8px;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: var(--text-color);
+}
+
+/* --- Estilos del Componente Desplegable Principal --- */
+
+.custom-dropdown {
+    position: relative;
+    width: 250px;
+    user-select: none;
+}
+
+/* --- Estilos del Encabezado (Header) --- */
+
+.dropdown-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--padding-md);
+    border: 1px solid var(--primary-border-color);
+    border-radius: var(--border-radius-md);
+    background-color: white;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+/* Estilo para el estado abierto (Open state) */
+.custom-dropdown.open .dropdown-header {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+/* El texto de marcador de posición */
+.dropdown-header .placeholder-text {
+    color: #888;
+}
+
+/* --- Ícono de Flecha (Mejorado con CSS puro) --- */
+
+.dropdown-icon {
+    width: 15px; /* Define el área total del ícono */
+    height: 15px;
+    position: relative;
+    margin-left: var(--padding-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dropdown-icon::after {
+    content: '';
+    position: absolute;
+    /* Crear el triángulo rotando los bordes */
+    width: 6px; 
+    height: 6px; 
+    border-bottom: 2px solid var(--primary-border-color); 
+    border-right: 2px solid var(--primary-border-color); 
+    
+    /* Estado inicial: Abajo (45 grados) */
+    transform: translateY(-20%) rotate(45deg); /* Ajuste de posición y rotación */
+    
+    /* Transición suave para la rotación */
+    transition: transform 0.3s ease;
+}
+
+/* Ícono en estado abierto: rota para apuntar hacia arriba */
+.custom-dropdown.open .dropdown-icon::after {
+    /* Estado Abierto: Arriba (-135 grados) */
+    transform: translateY(20%) rotate(-135deg); /* Ajuste de posición y rotación */
+}
+
+
+/* --- Estilos de la Lista de Opciones --- */
+
+.dropdown-list {
+    position: absolute;
+    top: 100%; 
+    left: 0;
+    right: 0;
+    z-index: 10;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border: 1px solid var(--primary-border-color);
+    border-top: none; 
+    border-bottom-left-radius: var(--border-radius-md);
+    border-bottom-right-radius: var(--border-radius-md);
+    background-color: white;
+    max-height: 250px;
+    overflow-y: auto;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    
+    /* Inicialmente oculto */
+    display: none; 
+}
+
+/* Mostrar la lista cuando el contenedor principal tiene la clase 'open' */
+.custom-dropdown.open .dropdown-list {
+    display: block;
+}
+
+
+/* --- Estilos de los Elementos Individuales de la Lista --- */
+
+.dropdown-item {
+    padding: var(--padding-md);
+    cursor: pointer;
+    transition: background-color 0.2s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dropdown-item:hover {
+    background-color: var(--hover-bg-color);
+}
+
+/* Estilo para el elemento seleccionado (que tendrá la marca de verificación) */
+.dropdown-item.selected {
+    /* Mantiene el texto en negrita, pero el hover sigue funcionando */
+    font-weight: bold; 
+}
+
+/* Marca de verificación */
+.dropdown-item.selected::after {
+    content: '✓'; /* Usamos un simple checkmark unicode */
+    color: #007bff; /* Color azul para el check (puede ser verde, etc.) */
+    font-size: 1.1em;
+    margin-left: 10px;
+}
